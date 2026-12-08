@@ -1,0 +1,17 @@
+<h2>Saved Movies</h2>
+
+@if (loading()) {
+  <p>Loading movies...</p>
+} @else {
+  <ul>
+    @for (movie of savedMovies(); track movie.id) {
+      <li>
+        <a [routerLink]="['/movies', movie.id]">
+          {{ movie.title }}
+        </a>
+      </li>
+    } @empty {
+      <li>No saved movies yet.</li>
+    }
+  </ul>
+}

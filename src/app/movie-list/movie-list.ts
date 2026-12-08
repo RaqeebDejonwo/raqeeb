@@ -1,4 +1,3 @@
-
 import { Component, inject, computed, signal, effect } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
@@ -7,17 +6,16 @@ import {
 } from '../movie-list-item/movie-list-item';
 import { MovieService } from '../services/movie';
 import { Highlight } from '../directives/highlight';
-import { Saved } from '../services/saved';
+import { SavedMovies } from '../saved-movies/saved-movies';
 
 @Component({
   selector: 'app-movie-list',
-  imports: [MovieListItem, RouterLink, Highlight],
+  imports: [MovieListItem, RouterLink, Highlight, SavedMovies],
   templateUrl: './movie-list.html',
   styleUrl: './movie-list.css',
 })
 export class MovieList {
   private movieService = inject(MovieService);
-  private savedService = inject(Saved);
 
   movies = this.movieService.movieList;
   actionMovies = this.movieService.actionMovies;
@@ -31,12 +29,6 @@ export class MovieList {
       movie.title.toLowerCase().includes(
         this.searchTerm().toLowerCase()
       )
-    )
-  );
-
-  savedMovies = computed(() =>
-    this.movies().filter(movie =>
-      this.savedService.saved().includes(movie.id)
     )
   );
 

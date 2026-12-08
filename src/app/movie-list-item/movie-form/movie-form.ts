@@ -112,7 +112,7 @@ export class MovieForm {
 
       } else {
         const newMovie: Movie = {
-          id: Math.max(0, ...this.movieService.movieList().map(movie => movie.id)) + 1,
+          id: Date.now(),
           title: values.title || '',
           year: values.year || 2026,
           genre: values.genre || '',

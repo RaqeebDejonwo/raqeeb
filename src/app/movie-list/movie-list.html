@@ -15,19 +15,7 @@
 
 <p>{{ movieSummary() }}</p>
 
-<h2>Saved Movies</h2>
-
-<ul>
-  @for (movie of savedMovies(); track movie.id) {
-    <li>
-      <a [routerLink]="['/movies', movie.id]">
-        {{ movie.title }}
-      </a>
-    </li>
-  } @empty {
-    <li>No saved movies yet.</li>
-  }
-</ul>
+<app-saved-movies></app-saved-movies>
 
 <h2>Action Movies</h2>
 

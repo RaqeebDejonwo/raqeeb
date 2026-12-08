@@ -11,7 +11,7 @@ To start the application, run:
 ng serve
 ```
 
-Open http://localhost:4200/ in your browser.
+Open [http://localhost:4200/](http://localhost:4200/) in your browser.
 
 ## Code Scaffolding
 
@@ -60,17 +60,17 @@ An end-to-end testing framework must be configured separately.
 ## Additional Resources
 
 Angular documentation:
-https://angular.dev/tools/cli
+[https://angular.dev/tools/cli](https://angular.dev/tools/cli)
 
 ## API
 
 API Name: TVMaze API
 
 API Documentation:
-https://www.tvmaze.com/api
+[https://www.tvmaze.com/api](https://www.tvmaze.com/api)
 
 Example Request URL:
-https://api.tvmaze.com/shows?page=0
+[https://api.tvmaze.com/shows?page=0](https://api.tvmaze.com/shows?page=0)
 
 This project uses the TVMaze API to retrieve TV show information.
 
@@ -94,9 +94,13 @@ Movies are loaded from the TVMaze API.
 
 Users can add, edit, and delete movies locally.
 
-These changes are stored only in the application's memory.
+Movies added by the user are stored in localStorage and remain available after refreshing the browser.
 
-Refreshing the page reloads the original movies from the API.
+Editing and deleting user-created movies also updates localStorage.
+
+Changes made to API movies are stored only in the application's memory.
+
+Refreshing the page reloads the original movies from the API and the saved user-created movies from localStorage.
 
 No POST, PUT, PATCH, or DELETE requests are sent to TVMaze.
 
@@ -168,10 +172,12 @@ The Console displayed:
 This shows that Angular destroys the Movie Detail component when the user navigates away from that route.
 
 I used Date.now() and Math.round() to calculate how many seconds the movie detail page was open.
+
 ## localStorage
 
-I used localStorage to store saved movie IDs and the user's search term so they remain available after refreshing the browser.
+I used localStorage to store saved movie IDs, the user's search term, and user-created movies so they remain available after refreshing the browser.
 
 The movie data from the API is not stored because it is fetched again when the application loads.
 
 Passwords should never be stored in localStorage.
+

@@ -1,4 +1,3 @@
-
 import { computed, effect, inject, Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Movie, TVMazeShow } from '../movie';
@@ -9,6 +8,9 @@ export class MovieService {
 
   private config = inject(APP_CONFIG);
   private http = inject(HttpClient);
+
+  private userMovies = signal<Movie[]>(this.loadUserMovies());
+
   private movies = signal<Movie[]>([
     {
       id: 1,
@@ -72,7 +74,10 @@ export class MovieService {
     },
   ]);
 
-  movieList = this.movies.asReadonly();
+  movieList = computed(() => [
+    ...this.movies(),
+    ...this.userMovies()
+  ]);
 
   isLoading = signal(false);
   error = signal<string | null>(null);
@@ -93,15 +98,42 @@ export class MovieService {
     'There are ' + this.movieList().length + ' movies in the collection.'
   );
 
-
   constructor() {
     effect(() => {
       console.log('Movie count is now:', this.movieList().length);
     });
 
+    effect(() => {
+      try {
+        localStorage.setItem(
+          'movies.userCreated',
+          JSON.stringify(this.userMovies())
+        );
+      } catch {
+        console.log('Unable to save user-created movies');
+      }
+    });
+
     this.loadMovies();
   }
 
+  private loadUserMovies(): Movie[] {
+    try {
+      const data = localStorage.getItem('movies.userCreated');
+
+      if (data) {
+        const movies = JSON.parse(data);
+
+        if (Array.isArray(movies)) {
+          return movies;
+        }
+      }
+    } catch {
+      return [];
+    }
+
+    return [];
+  }
 
   addMovie(newMovie: Movie): void {
     const duplicateMovie: boolean = this.movieList().some(
@@ -113,7 +145,7 @@ export class MovieService {
       return;
     }
 
-    this.movies.update(list => [...list, newMovie]);
+    this.userMovies.update(list => [...list, newMovie]);
   }
 
   getMovieById(id: number): Movie | undefined {
@@ -126,15 +158,23 @@ export class MovieService {
         movie.id === updatedMovie.id ? updatedMovie : movie
       )
     );
-  }
 
+    this.userMovies.update(list =>
+      list.map(movie =>
+        movie.id === updatedMovie.id ? updatedMovie : movie
+      )
+    );
+  }
 
   deleteMovie(id: number): void {
     this.movies.update(list =>
       list.filter(movie => movie.id !== id)
     );
-  }
 
+    this.userMovies.update(list =>
+      list.filter(movie => movie.id !== id)
+    );
+  }
 
   convertTVMazeShow(show: TVMazeShow): Movie {
     return {
@@ -148,7 +188,6 @@ export class MovieService {
       image: show.image?.medium || ''
     };
   }
-
 
   loadMovies(): void {
     this.isLoading.set(true);
@@ -168,6 +207,4 @@ export class MovieService {
       }
     });
   }
-
-
 }
