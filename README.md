@@ -181,3 +181,9 @@ The movie data from the API is not stored because it is fetched again when the a
 
 Passwords should never be stored in localStorage.
 
+## Angular Material
+
+Primary colour: #E50914
+
+I chose red because it gives my movie application a cinematic
+appearance inspired by popular streaming platforms.
