@@ -219,3 +219,19 @@ and computed() with slice() to display the current page.
 Users can choose between 5, 10, and 25 movies per page.
 
 Searching resets the paginator to the first page.
+## Responsive Navigation
+
+The application uses Angular CDK BreakpointObserver,
+Breakpoints.Handset and toSignal to detect mobile screens.
+
+On desktop, the navigation links appear in the toolbar.
+On mobile, a hamburger menu opens a Material sidenav.
+Selecting a navigation link automatically closes the sidenav.
+
+### Desktop Navigation
+
+![Desktop Navigation](./screenshots/desktop-navigation.png)
+
+### Mobile Navigation
+
+![Mobile Navigation](./screenshots/mobile-navigation.png)

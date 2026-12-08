@@ -10,3 +10,11 @@ mat-toolbar {
 mat-spinner {
   margin-left: 15px;
 }
+
+mat-sidenav-container {
+  min-height: calc(100vh - 64px);
+}
+
+mat-sidenav {
+  width: 250px;
+}
