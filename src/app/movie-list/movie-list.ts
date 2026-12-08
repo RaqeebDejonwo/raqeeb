@@ -1,3 +1,4 @@
+
 import { Component, inject, computed, signal, effect } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
@@ -7,6 +8,7 @@ import {
 import { MovieService } from '../services/movie';
 import { Highlight } from '../directives/highlight';
 import { SavedMovies } from '../saved-movies/saved-movies';
+import { Movie } from '../movie';
 
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -14,6 +16,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
 
 @Component({
   selector: 'app-movie-list',
@@ -26,7 +29,8 @@ import { MatSnackBar } from '@angular/material/snack-bar';
     MatIconModule,
     MatFormFieldModule,
     MatInputModule,
-    MatPaginatorModule
+    MatPaginatorModule,
+    MatAutocompleteModule
   ],
   templateUrl: './movie-list.html',
   styleUrl: './movie-list.css',
@@ -41,6 +45,8 @@ export class MovieList {
   movieSummary = this.movieService.movieSummary;
 
   searchTerm = signal(this.loadSearch());
+
+  searchSuggestions = signal<Movie[]>([]);
 
   pageIndex = signal(0);
   pageSize = signal(10);
@@ -83,6 +89,44 @@ export class MovieList {
 
   updateSearch(value: string): void {
     this.searchTerm.set(value);
+    this.pageIndex.set(0);
+    this.searchSuggestions.set([]);
+
+    if (value.trim().length < 2) {
+      return;
+    }
+
+    this.movieService.searchMovies(value).subscribe({
+      next: (results) => {
+        if (this.searchTerm() === value) {
+          const movies = results.map(result =>
+            this.movieService.convertTVMazeShow(result.show)
+          );
+
+          this.searchSuggestions.set(movies);
+        }
+      },
+      error: () => {
+        if (this.searchTerm() === value) {
+          this.searchSuggestions.set([]);
+        }
+      }
+    });
+  }
+
+  displayMovie(movie: Movie): string {
+    return movie ? movie.title : '';
+  }
+
+  selectMovie(movie: Movie): void {
+    const existingMovie = this.movieService.getMovieById(movie.id);
+
+    if (!existingMovie) {
+      this.movieService.addMovie(movie);
+    }
+
+    this.searchTerm.set(movie.title);
+    this.searchSuggestions.set([]);
     this.pageIndex.set(0);
   }
 

@@ -235,3 +235,20 @@ Selecting a navigation link automatically closes the sidenav.
 ### Mobile Navigation
 
 ![Mobile Navigation](./screenshots/mobile-navigation.png)
+
+## Bonus - Autocomplete and API Search
+
+The application uses Angular Material Autocomplete and
+the TVMaze API to provide live movie search suggestions.
+
+- Displays suggestions after entering two characters.
+- Displays movie titles and release years.
+- Allows users to select movies from the dropdown.
+- Adds selected movies to the collection if they do not already exist.
+- Prevents duplicate movies.
+- Works with the existing search and pagination.
+
+### Autocomplete Screenshot
+
+![Bonus Autocomplete](./screenshots/bonus-autocomplete.png)
+

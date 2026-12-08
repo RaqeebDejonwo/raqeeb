@@ -1,3 +1,4 @@
+
 import { computed, effect, inject, Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Movie, TVMazeShow } from '../movie';
@@ -187,6 +188,16 @@ export class MovieService {
       rating: show.rating.average ?? 0,
       image: show.image?.medium || ''
     };
+  }
+
+  // Bonus: Search movies using the TVMaze API
+  searchMovies(query: string) {
+    return this.http.get<{ show: TVMazeShow }[]>(
+      `${this.config.apiBaseUrl}/search/shows`,
+      {
+        params: { q: query }
+      }
+    );
   }
 
   loadMovies(): void {
