@@ -1,9 +1,12 @@
-import { Injectable, signal, effect } from '@angular/core';
+import { Injectable, signal, effect, inject } from '@angular/core';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Injectable({
   providedIn: 'root'
 })
 export class Saved {
+  private snackBar = inject(MatSnackBar);
+
   private savedIds = signal<number[]>(this.loadSaved());
 
   saved = this.savedIds.asReadonly();
@@ -38,8 +41,17 @@ export class Saved {
   toggle(id: number) {
     if (this.isSaved(id)) {
       this.savedIds.update(ids => ids.filter(item => item !== id));
+
+      this.snackBar.open('Movie removed from saved list', 'Dismiss', {
+        duration: 3000
+      });
+
     } else {
       this.savedIds.update(ids => [...ids, id]);
+
+      this.snackBar.open('Movie saved successfully', 'Dismiss', {
+        duration: 3000
+      });
     }
   }
 

@@ -22,6 +22,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 function movieTitleValidator(control: AbstractControl): ValidationErrors | null {
   const title = control.value;
@@ -61,6 +62,7 @@ export class MovieForm {
   private movieService = inject(MovieService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
+  private snackBar = inject(MatSnackBar);
 
   firstField = viewChild<ElementRef<HTMLInputElement>>('firstField');
 
@@ -122,6 +124,10 @@ export class MovieForm {
           };
 
           this.movieService.updateMovie(updatedMovie);
+
+          this.snackBar.open('Movie updated successfully', 'Dismiss', {
+            duration: 3000
+          });
         }
 
       } else {
@@ -137,6 +143,10 @@ export class MovieForm {
         };
 
         this.movieService.addMovie(newMovie);
+
+        this.snackBar.open('Movie added successfully', 'Dismiss', {
+          duration: 3000
+        });
       }
 
       this.movieForm.reset();

@@ -1,0 +1,15 @@
+<h2 mat-dialog-title>Confirm Action</h2>
+
+<mat-dialog-content>
+  {{ message }}
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button matButton="outlined" [mat-dialog-close]="false">
+    Cancel
+  </button>
+
+  <button matButton="filled" [mat-dialog-close]="true">
+    Confirm
+  </button>
+</mat-dialog-actions>

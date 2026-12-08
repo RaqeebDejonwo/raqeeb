@@ -13,6 +13,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-movie-list',
@@ -32,6 +33,7 @@ import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 })
 export class MovieList {
   private movieService = inject(MovieService);
+  private snackBar = inject(MatSnackBar);
 
   movies = this.movieService.movieList;
   actionMovies = this.movieService.actionMovies;
@@ -95,6 +97,10 @@ export class MovieList {
 
     if (event.action === 'delete') {
       this.movieService.deleteMovie(event.id);
+
+      this.snackBar.open('Movie deleted successfully', 'Dismiss', {
+        duration: 3000
+      });
     }
   }
 }
