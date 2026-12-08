@@ -1,8 +1,9 @@
 
 <h1>Movie List</h1>
 
-<a routerLink="/movies/add">
-  <button type="button">Add Movie</button>
+<a mat-flat-button routerLink="/movies/add">
+  <mat-icon>add</mat-icon>
+  Add Movie
 </a>
 
 @if (isLoading()) {
@@ -35,15 +36,21 @@
 
 <h2>All Movies</h2>
 
-<label for="search">Search Movies: </label>
+<mat-form-field appearance="outline">
+  <mat-label>Search Movies</mat-label>
 
-<input
-  id="search"
-  type="text"
-  #search
-  placeholder="Enter movie title"
-  [value]="searchTerm()"
-  (input)="searchTerm.set(search.value)">
+  <mat-icon matPrefix>search</mat-icon>
+
+  <input
+    matInput
+    id="search"
+    type="text"
+    #search
+    placeholder="Enter movie title"
+    [value]="searchTerm()"
+    (input)="searchTerm.set(search.value)">
+
+</mat-form-field>
 
 @for (movie of filteredMovies(); track movie.id) {
   <app-movie-list-item

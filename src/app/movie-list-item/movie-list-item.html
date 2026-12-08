@@ -1,36 +1,59 @@
+<mat-card class="movie-item">
 
-<div class="movie-item">
-  <img [src]="item().image" [alt]="item().title">
+  <mat-card-header>
+    <mat-card-title>
+      {{ item().title | titleShortener:20 | titlecase }}
+    </mat-card-title>
 
-  <h2>{{ item().title | titleShortener:20 | titlecase }}</h2>
+    <mat-card-subtitle>
+      {{ item().year }}
+    </mat-card-subtitle>
+  </mat-card-header>
 
-  <p>Year: {{ item().year }}</p>
-  <p>Director: {{ item().directors.join(', ') | uppercase }}</p>
-  <p>Cast: {{ item().cast }}</p>
-
-  <p>Genre: {{ item().genre | genreLabel | uppercase }}</p>
-
-  @if (item().rating != null) {
-    <p>Rating: {{ item().rating | number:'1.1-1' }}/10</p>
-  } @else {
-    <p>Rating is not available.</p>
+  @if (item().image) {
+    <img mat-card-image
+         [src]="item().image"
+         [alt]="item().title">
   }
 
-  <a [routerLink]="['/movies', item().id]">
-    Open Movie
-  </a>
+  <mat-card-content>
 
-  <br>
+    <p>Year: {{ item().year }}</p>
 
-  <a [routerLink]="['/movies', item().id, 'edit']">
-    <button type="button">Edit Movie</button>
-  </a>
+    <p>Director: {{ item().directors.join(', ') | uppercase }}</p>
 
-  <br>
+    <p>Cast: {{ item().cast }}</p>
 
-  <button type="button"
-          appConfirm="Are you sure you want to delete this movie?"
-          (confirmed)="deleteMovie()">
-    Delete Movie
-  </button>
-</div>
+    <p>Genre: {{ item().genre | genreLabel | uppercase }}</p>
+
+    @if (item().rating != null) {
+      <p>Rating: {{ item().rating | number:'1.1-1' }}/10</p>
+    } @else {
+      <p>Rating is not available.</p>
+    }
+
+  </mat-card-content>
+
+  <mat-card-actions>
+
+    <a mat-button [routerLink]="['/movies', item().id]">
+      <mat-icon>visibility</mat-icon>
+      Open Movie
+    </a>
+
+    <a mat-button [routerLink]="['/movies', item().id, 'edit']">
+      <mat-icon>edit</mat-icon>
+      Edit Movie
+    </a>
+
+    <button mat-button
+            type="button"
+            appConfirm="Are you sure you want to delete this movie?"
+            (confirmed)="deleteMovie()">
+      <mat-icon>delete</mat-icon>
+      Delete Movie
+    </button>
+
+  </mat-card-actions>
+
+</mat-card>

@@ -183,7 +183,22 @@ Passwords should never be stored in localStorage.
 
 ## Angular Material
 
-Primary colour: #E50914
+Primary color: #E50914
 
 I chose red because it gives my movie application a cinematic
 appearance inspired by popular streaming platforms.
+## Angular Material Components
+
+| Component | Where it is used |
+|---|---|
+| MatToolbar | Main navigation bar |
+| MatCard | Displaying movie information |
+| MatButton | Add, Edit, Delete and navigation buttons |
+| MatIcon | Navigation, search and movie action icons |
+| MatProgressSpinner | Loading indicator when retrieving API data |
+
+I used Angular Material components to improve the appearance
+and usability of my movie application.
+
+The components use my custom red Material theme while
+maintaining the existing application functionality.

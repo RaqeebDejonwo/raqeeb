@@ -1,3 +1,4 @@
+
 import { Component, inject, computed, signal, effect } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
@@ -8,9 +9,23 @@ import { MovieService } from '../services/movie';
 import { Highlight } from '../directives/highlight';
 import { SavedMovies } from '../saved-movies/saved-movies';
 
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+
 @Component({
   selector: 'app-movie-list',
-  imports: [MovieListItem, RouterLink, Highlight, SavedMovies],
+  imports: [
+    MovieListItem,
+    RouterLink,
+    Highlight,
+    SavedMovies,
+    MatButtonModule,
+    MatIconModule,
+    MatFormFieldModule,
+    MatInputModule
+  ],
   templateUrl: './movie-list.html',
   styleUrl: './movie-list.css',
 })

@@ -1,17 +1,24 @@
+<mat-toolbar>
+  <span>Movie Collection</span>
 
-<nav>
-  <a routerLink="/">Movie List</a>
+  <span class="spacer"></span>
+
+  <a matButton routerLink="/">
+    <mat-icon>movie</mat-icon>
+    Movie List
+  </a>
 
   @if (loadingService.isLoading()) {
-    <span>Loading...</span>
+    <mat-spinner diameter="25"></mat-spinner>
   }
-</nav>
+</mat-toolbar>
 
 @if (errorService.errorMessage()) {
   <div class="error-banner">
     <p>{{ errorService.errorMessage() }}</p>
 
-    <button type="button" (click)="errorService.clearError()">
+    <button matButton="outlined" type="button"
+            (click)="errorService.clearError()">
       Dismiss
     </button>
   </div>
