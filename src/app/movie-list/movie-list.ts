@@ -1,4 +1,3 @@
-
 import { Component, inject, computed, signal, effect } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
@@ -13,6 +12,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 
 @Component({
   selector: 'app-movie-list',
@@ -24,7 +24,8 @@ import { MatInputModule } from '@angular/material/input';
     MatButtonModule,
     MatIconModule,
     MatFormFieldModule,
-    MatInputModule
+    MatInputModule,
+    MatPaginatorModule
   ],
   templateUrl: './movie-list.html',
   styleUrl: './movie-list.css',
@@ -39,6 +40,9 @@ export class MovieList {
 
   searchTerm = signal(this.loadSearch());
 
+  pageIndex = signal(0);
+  pageSize = signal(10);
+
   filteredMovies = computed(() =>
     this.movies().filter(movie =>
       movie.title.toLowerCase().includes(
@@ -46,6 +50,13 @@ export class MovieList {
       )
     )
   );
+
+  paginatedMovies = computed(() => {
+    const start = this.pageIndex() * this.pageSize();
+    const end = start + this.pageSize();
+
+    return this.filteredMovies().slice(start, end);
+  });
 
   isLoading = this.movieService.isLoading;
   error = this.movieService.error;
@@ -66,6 +77,16 @@ export class MovieList {
     } catch {
       return '';
     }
+  }
+
+  updateSearch(value: string): void {
+    this.searchTerm.set(value);
+    this.pageIndex.set(0);
+  }
+
+  handlePageEvent(event: PageEvent): void {
+    this.pageIndex.set(event.pageIndex);
+    this.pageSize.set(event.pageSize);
   }
 
   handleMovieEvent(event: MovieEvent): void {

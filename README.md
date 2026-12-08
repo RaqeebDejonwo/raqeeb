@@ -202,3 +202,20 @@ and usability of my movie application.
 
 The components use my custom red Material theme while
 maintaining the existing application functionality.
+## Pagination
+
+I used client-side pagination with Angular Material's
+mat-paginator.
+
+The TVMaze API supports fixed-size pages but does not
+provide a total item count or customizable page sizes.
+
+My application loads the first API page and combines
+it with locally created movies.
+
+I used signals to store the page index and page size,
+and computed() with slice() to display the current page.
+
+Users can choose between 5, 10, and 25 movies per page.
+
+Searching resets the paginator to the first page.

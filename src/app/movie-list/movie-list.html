@@ -1,7 +1,6 @@
-
 <h1>Movie List</h1>
 
-<a mat-flat-button routerLink="/movies/add">
+<a matButton="filled" routerLink="/movies/add">
   <mat-icon>add</mat-icon>
   Add Movie
 </a>
@@ -48,11 +47,11 @@
     #search
     placeholder="Enter movie title"
     [value]="searchTerm()"
-    (input)="searchTerm.set(search.value)">
+    (input)="updateSearch(search.value)">
 
 </mat-form-field>
 
-@for (movie of filteredMovies(); track movie.id) {
+@for (movie of paginatedMovies(); track movie.id) {
   <app-movie-list-item
     highlightColor="lightgreen"
     [item]="movie"
@@ -61,3 +60,12 @@
 } @empty {
   <p>No movies available.</p>
 }
+
+<mat-paginator
+  [length]="filteredMovies().length"
+  [pageIndex]="pageIndex()"
+  [pageSize]="pageSize()"
+  [pageSizeOptions]="[5, 10, 25]"
+  (page)="handlePageEvent($event)"
+  aria-label="Select page of movies">
+</mat-paginator>
