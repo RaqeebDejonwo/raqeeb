@@ -1,4 +1,3 @@
-
 import {
   Component,
   inject,
@@ -18,6 +17,11 @@ import {
 import { ActivatedRoute, Router } from '@angular/router';
 import { MovieService } from '../../services/movie';
 import { Movie } from '../../movie';
+
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatButtonModule } from '@angular/material/button';
 
 function movieTitleValidator(control: AbstractControl): ValidationErrors | null {
   const title = control.value;
@@ -42,7 +46,13 @@ function movieRatingValidator(control: AbstractControl): ValidationErrors | null
 
 @Component({
   selector: 'app-movie-form',
-  imports: [ReactiveFormsModule],
+  imports: [
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    MatButtonModule
+  ],
   templateUrl: './movie-form.html',
   styleUrl: './movie-form.css'
 })
@@ -63,7 +73,11 @@ export class MovieForm {
     year: [2026, Validators.required],
     genre: ['', Validators.required],
     directors: ['', Validators.required],
-    rating: [0, [Validators.required, Validators.min(0), Validators.max(10)]]
+    rating: [0, [
+      Validators.required,
+      Validators.min(0),
+      Validators.max(10)
+    ]]
   }, { validators: movieRatingValidator });
 
   constructor() {
@@ -128,5 +142,9 @@ export class MovieForm {
       this.movieForm.reset();
       this.router.navigate(['/']);
     }
+  }
+
+  cancel() {
+    this.router.navigate(['/']);
   }
 }

@@ -1,35 +1,105 @@
-
 <h1>{{ isEditMode ? 'Edit Movie' : 'Add New Movie' }}</h1>
 
 <form [formGroup]="movieForm" (ngSubmit)="addMovie()">
 
-  <label>Movie Title:</label>
-  <input #firstField type="text" formControlName="title">
+  <mat-form-field appearance="outline">
+    <mat-label>Movie Title</mat-label>
+
+    <input matInput #firstField type="text"
+           formControlName="title">
+
+    <mat-hint>Enter at least 3 characters</mat-hint>
+
+    @if (movieForm.get('title')?.hasError('required')) {
+      <mat-error>Movie title is required</mat-error>
+    }
+
+    @if (movieForm.get('title')?.hasError('shortTitle')) {
+      <mat-error>Title must contain at least 3 characters</mat-error>
+    }
+  </mat-form-field>
 
   <br><br>
 
-  <label>Year:</label>
-  <input type="number" formControlName="year">
+  <mat-form-field appearance="outline">
+    <mat-label>Year</mat-label>
+
+    <input matInput type="number" formControlName="year">
+
+    @if (movieForm.get('year')?.hasError('required')) {
+      <mat-error>Year is required</mat-error>
+    }
+  </mat-form-field>
 
   <br><br>
 
-  <label>Genre:</label>
-  <input type="text" formControlName="genre">
+  <mat-form-field appearance="outline">
+    <mat-label>Genre</mat-label>
+
+    <mat-select formControlName="genre">
+      <mat-option value="Action">Action</mat-option>
+      <mat-option value="Comedy">Comedy</mat-option>
+      <mat-option value="Horror">Horror</mat-option>
+      <mat-option value="Drama">Drama</mat-option>
+      <mat-option value="Crime">Crime</mat-option>
+      <mat-option value="Thriller">Thriller</mat-option>
+      <mat-option value="Romance">Romance</mat-option>
+      <mat-option value="Science Fiction">Science Fiction</mat-option>
+    </mat-select>
+
+    @if (movieForm.get('genre')?.hasError('required')) {
+      <mat-error>Genre is required</mat-error>
+    }
+  </mat-form-field>
 
   <br><br>
 
-  <label>Director:</label>
-  <input type="text" formControlName="directors">
+  <mat-form-field appearance="outline">
+    <mat-label>Director</mat-label>
+
+    <input matInput type="text" formControlName="directors">
+
+    @if (movieForm.get('directors')?.hasError('required')) {
+      <mat-error>Director is required</mat-error>
+    }
+  </mat-form-field>
 
   <br><br>
 
-  <label>Rating:</label>
-  <input type="number" formControlName="rating">
+  <mat-form-field appearance="outline">
+    <mat-label>Rating</mat-label>
+
+    <input matInput type="number" formControlName="rating">
+
+    <mat-hint>Enter a rating between 0 and 10</mat-hint>
+
+    @if (movieForm.get('rating')?.hasError('required')) {
+      <mat-error>Rating is required</mat-error>
+    }
+
+    @if (movieForm.get('rating')?.hasError('min')) {
+      <mat-error>Rating cannot be below 0</mat-error>
+    }
+
+    @if (movieForm.get('rating')?.hasError('max')) {
+      <mat-error>Rating cannot be above 10</mat-error>
+    }
+  </mat-form-field>
+
+  @if (movieForm.hasError('directorRequired')) {
+    <p>A director is required for movies rated 9 or higher.</p>
+  }
 
   <br><br>
 
-  <button type="submit" [disabled]="movieForm.invalid">
+  <button matButton="filled" type="submit"
+          [disabled]="movieForm.invalid">
     {{ isEditMode ? 'Update Movie' : 'Add Movie' }}
+  </button>
+
+  <button matButton="outlined" type="button"
+          (click)="cancel()">
+    Cancel
   </button>
 
 </form>
